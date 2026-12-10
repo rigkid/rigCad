@@ -1,8 +1,11 @@
 #include "app.h"
 
-#include "core/pack/MPack.h"
-#include "core/RigKitEngine.h"
 #include "rendering/U_gladGlfw.h"
+#include "CLight.h"
+#include "CTransform.h"
+#include "core/RigKitEngine.h"
+#include "core/pack/MPack.h"
+#include "packs/rig3D/src/rig3D.h"
 #include "packs/rigCad/src/rigCad.h"
 #include "packs/rigCodeEditor/src/rigCodeEditor.h"
 #include "packs/rigComponent/src/rig.h"
@@ -12,8 +15,6 @@
 #include "packs/rigPython/src/rigPython.h"
 #include "packs/rigRender3D/src/rigRender3D.h"
 #include "packs/rigSystems/src/rigSystems.h"
-#include "CLight.h"
-#include "CTransform.h"
 
 #include <spdlog/spdlog.h>
 
@@ -34,6 +35,7 @@ void CadApp::setup() {
 	}
 	packs->registerPack(std::make_shared<rigkit::rigComponent>());
 	packs->registerPack(std::make_shared<rigkit::rigSystems>());
+	packs->registerPack(std::make_shared<rigkit::rig3D>());
 	packs->registerPack(std::make_shared<rigkit::rigRender3D>());
 	packs->registerPack(std::make_shared<rigkit::rigImGui>());
 	packs->registerPack(std::make_shared<rigkit::rigCodeEditor>());
@@ -49,8 +51,8 @@ void CadApp::setup() {
 		auto cam = rig::makeCamera(*ecs, {0.0f, 25.0f, 70.0f}, true, "cad-camera");
 		rig::lookAt(ecs->getComponent<rigkit::ecs::CTransform>(cam), {0.0f, 25.0f, 70.0f},
 					{0.0f, 0.0f, 0.0f});
-		auto light =
-			rig::makeLight(*ecs, {40.0f, 60.0f, 30.0f}, rigkit::ecs::CLight::Type::Point, "cad-light");
+		auto light = rig::makeLight(*ecs, {40.0f, 60.0f, 30.0f}, rigkit::ecs::CLight::Type::Point,
+									"cad-light");
 		auto& ld = ecs->getComponent<rigkit::ecs::CLight>(light);
 		ld.intensity = 1.3f;
 		ld.ambient = 0.3f;
